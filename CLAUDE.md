@@ -13,3 +13,4 @@ You run unattended as a scheduled task. Nobody will answer questions.
 9. After about 40 minutes of work: tick the finished checkboxes, update BUILD_STATUS.md (current phase, next task, time), commit, push, and end. The next run continues from there.
 10. If something fails 3 times, write it under "Blocked" in BUILD_STATUS.md, skip it, and continue.
 11. When every phase is done, run all the checks, set `STATE: DONE`, push, and end.
+12. No real keys are set in this environment. If DATABASE_URL is missing, install and start a local PostgreSQL inside this session (apt), create a database, and export DATABASE_URL and DIRECT_URL pointing to it for this run only. Use it for migrations, seed and tests. Never commit that URL. Cloudinary, Resend and admin login variables are missing too: build those parts fully, mock them in tests, and add "test with real keys" to Owner to-do.
